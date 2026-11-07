@@ -103,6 +103,18 @@ def diagonal_operations(matrix):
     return secondary_sum, main_diagonal
 
 
+def count_positive_above_diagonal(matrix):
+    """ Функция 3: положительные элементы, расположенные выше главной диагонали """
+    count = 0
+
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if j > i and matrix[i][j] > 0:
+                count += 1
+
+    return count
+
+
 def main():
     """ Точка входа в программу. Главное меню """
     print("Практическая работа.")
