@@ -1,4 +1,6 @@
 """ Программа для работы с матрицами """
+import random
+
 
 def input_number(message, minimum=1):
     """ Ввод целого числа с проверкой """
@@ -14,6 +16,40 @@ def input_number(message, minimum=1):
 
         except ValueError:
             print("Ошибка! Введите целое число.")
+
+
+def create_manual(width, height):
+    """ Создание массива вручную """
+    matrix = []
+
+    for i in range(height):
+        row = []
+
+        for j in range(width):
+            value = input_number(
+                f"Введите элемент [{i}][{j}]: ",
+                minimum=-10**18
+            )
+            row.append(value)
+
+        matrix.append(row)
+
+    return matrix
+
+
+def create_random(width, height):
+    """ Создание случайного массива """
+    matrix = []
+
+    for i in range(height):
+        row = []
+
+        for j in range(width):
+            row.append(random.randint(0, 100))
+
+        matrix.append(row)
+
+    return matrix
 
 
 def input_size():
