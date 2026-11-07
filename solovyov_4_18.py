@@ -74,6 +74,18 @@ def show_matrix(matrix):
         print()
 
 
+def sum_odd_indices(matrix):
+    """ Функция 1: сумма элементов с двумя нечетными индексами """
+    total = 0
+
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if i % 2 != 0 and j % 2 != 0:
+                total += matrix[i][j]
+
+    return total
+
+
 def main():
     """ Точка входа в программу. Главное меню """
     print("Практическая работа.")
