@@ -18,6 +18,14 @@ def input_number(message, minimum=1):
             print("Ошибка! Введите целое число.")
 
 
+def input_size():
+    """ Ввод размера массива """
+    width = input_number("Введите ширину массива: ")
+    height = input_number("Введите высоту массива: ")
+
+    return width, height
+
+
 def create_manual(width, height):
     """ Создание массива вручную """
     matrix = []
@@ -52,12 +60,18 @@ def create_random(width, height):
     return matrix
 
 
-def input_size():
-    """ Ввод размера массива """
-    width = input_number("Введите ширину массива: ")
-    height = input_number("Введите высоту массива: ")
+def show_matrix(matrix):
+    """ Вывод массива """
+    if matrix is None:
+        print("Массив еще не создан.")
+        return
 
-    return width, height
+    print("\nВаш массив:")
+
+    for row in matrix:
+        for element in row:
+            print(f"{element:5}", end="")
+        print()
 
 
 def main():
