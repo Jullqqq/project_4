@@ -86,6 +86,23 @@ def sum_odd_indices(matrix):
     return total
 
 
+def diagonal_operations(matrix):
+    """ Функция 2: сумма побочной диагонали и произведение элементов главной диагонали """
+    height = len(matrix)
+    width = len(matrix[0])
+
+    main_diagonal = 1
+    secondary_sum = 0
+
+    size = min(height, width)
+
+    for i in range(size):
+        main_diagonal *= matrix[i][i]
+        secondary_sum += matrix[i][width - 1 - i]
+
+    return secondary_sum, main_diagonal
+
+
 def main():
     """ Точка входа в программу. Главное меню """
     print("Практическая работа.")
