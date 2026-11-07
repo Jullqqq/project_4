@@ -130,6 +130,18 @@ def find_max_row(matrix):
     return max_index, max_sum
 
 
+def replace_elements(matrix):
+    """ Функция 5: замена элементов, меньших суммы элементов первой строки """
+    first_row_sum = sum(matrix[0])
+
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] < first_row_sum:
+                matrix[i][j] = first_row_sum
+
+    return first_row_sum
+
+
 def main():
     """ Точка входа в программу. Главное меню """
     print("Практическая работа.")
