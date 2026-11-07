@@ -142,6 +142,72 @@ def replace_elements(matrix):
     return first_row_sum
 
 
+def create_menu(width, height):
+    """ Меню создания массива """
+    while True:
+        print("\n========== СОЗДАНИЕ МАССИВА ==========")
+        print("1. Ручной ввод")
+        print("2. Автоматическое заполнение")
+        print("3. Назад")
+
+        choice = input("Выберите пункт: ")
+
+        if choice == "1":
+            return create_manual(width, height)
+
+        elif choice == "2":
+            return create_random(width, height)
+
+        elif choice == "3":
+            return None
+
+        else:
+            print("Неверный пункт меню.")
+
+
+def functions_menu(matrix):
+    """ Меню выполнения функций """
+    while True:
+        print("\n========== ФУНКЦИИ ==========")
+        print("1. Сумма элементов с двумя нечетными индексами")
+        print("2. Сумма побочной диагонали и произведение главной")
+        print("3. Количество положительных элементов выше главной диагонали")
+        print("4. Строка с наибольшей суммой элементов")
+        print("5. Замена элементов, меньших суммы первой строки")
+        print("6. Назад")
+
+        choice = input("Выберите функцию: ")
+
+        if choice == "1":
+            print("Результат:", sum_odd_indices(matrix))
+
+        elif choice == "2":
+            secondary, main_diagonal = diagonal_operations(matrix)
+            print("Сумма побочной диагонали:", secondary)
+            print("Произведение главной диагонали:", main_diagonal)
+
+        elif choice == "3":
+            result = count_positive_above_diagonal(matrix)
+            print("Количество положительных элементов:", result)
+
+        elif choice == "4":
+            index, result = find_max_row(matrix)
+            print(f"Строка №{index + 1}")
+            print("Сумма элементов:", result)
+
+        elif choice == "5":
+            result = replace_elements(matrix)
+            print("Сумма первой строки:", result)
+            print("Массив после замены:")
+            show_matrix(matrix)
+
+        elif choice == "6":
+            break
+
+        else:
+            print("Неверный пункт меню.")
+
+
 def main():
     """ Точка входа в программу. Главное меню """
     print("Практическая работа.")
