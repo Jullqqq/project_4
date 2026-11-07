@@ -115,6 +115,21 @@ def count_positive_above_diagonal(matrix):
     return count
 
 
+def find_max_row(matrix):
+    """ Функция 4: строка с наибольшей суммой элементов """
+    max_sum = sum(matrix[0])
+    max_index = 0
+
+    for i in range(1, len(matrix)):
+        current_sum = sum(matrix[i])
+
+        if current_sum > max_sum:
+            max_sum = current_sum
+            max_index = i
+
+    return max_index, max_sum
+
+
 def main():
     """ Точка входа в программу. Главное меню """
     print("Практическая работа.")
